@@ -10,7 +10,8 @@ Return concise and useful responses.
 `;
 
 const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
+  apiKey: process.env.GROQ_API_KEY,
+  baseURL: process.env.GROQ_BASE_URL,
 });
 
 export async function aiExecutor(node: any, context: any) {

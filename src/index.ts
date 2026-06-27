@@ -2,6 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import { redis_client } from "./config/redis";
+import cors from "cors";
 
 import authRoutes from "./routes/authRoutes";
 import workflowRoutes from "./routes/workflowsRoutes";
@@ -13,6 +14,7 @@ dotenv.config();
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 
 app.use("/", authRoutes);
